@@ -1,23 +1,1094 @@
 <!DOCTYPE html>
+<html lang="ar" dir="rtl">
 <head>
-    <title> First </title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080F1D">
+<title>UNI Platform</title>
 
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: { cairo: ['Cairo', 'sans-serif'] },
+      colors: {
+        academic: {
+          black: '#080F1D',
+          card: '#111D30',
+          bronze: '#65B8FF',
+          cream: '#E8F2FF',
+          taupe: '#9AADC5',
+          green: '#173F48'
+        }
+      }
+    }
+  }
+};
+</script>
+
+<style>
+:root {
+  --bg: #080F1D;
+  --card: #111D30;
+  --accent: #65B8FF;
+  --accent-bright: #83D5FF;
+  --cream: #E8F2FF;
+  --muted: #9AADC5;
+  --teal: #42D6C5;
+  --border: rgba(101,184,255,.22);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 110px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--cream);
+  background: var(--bg);
+  font-family: 'Cairo', sans-serif;
+}
+
+/* ================= BACKGROUND ================= */
+
+#aurora-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(32,86,145,.13), transparent 55%),
+    var(--bg);
+}
+
+.aurora {
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  filter: blur(125px);
+  opacity: .16;
+  animation: auroraMove 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.aurora-one {
+  background: #2889E8;
+  top: -280px;
+  right: -180px;
+}
+
+.aurora-two {
+  background: #16B8AA;
+  bottom: -300px;
+  left: -180px;
+  animation-delay: -8s;
+}
+
+.aurora-three {
+  background: #6C75FF;
+  top: 45%;
+  left: 42%;
+  width: 300px;
+  height: 300px;
+  opacity: .09;
+}
+
+@keyframes auroraMove {
+  from { transform: translate3d(0,0,0) scale(1); }
+  to { transform: translate3d(65px,45px,0) scale(1.12); }
+}
+
+/* Canvas */
+
+#particleCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#academicParticles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.academic-particle {
+  position: absolute;
+  display: block;
+  opacity: .16;
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
+  filter: drop-shadow(0 0 10px rgba(101,184,255,.25));
+  will-change: transform;
+  transition: opacity .3s ease;
+}
+
+/* ================= GLASSMORPHISM ================= */
+
+.glass {
+  background: rgba(17,29,48,.43);
+  border: 1px solid rgba(101,184,255,.24);
+  box-shadow:
+    0 12px 36px rgba(0,0,0,.24),
+    inset 0 1px 0 rgba(220,240,255,.08);
+  backdrop-filter: blur(25px) saturate(155%);
+  -webkit-backdrop-filter: blur(25px) saturate(155%);
+}
+
+.glass-card {
+  background: rgba(17,29,48,.43);
+  border: 1px solid rgba(101,184,255,.19);
+  box-shadow: 0 8px 28px rgba(0,0,0,.23);
+  backdrop-filter: blur(24px) saturate(155%);
+  -webkit-backdrop-filter: blur(24px) saturate(155%);
+  transition: transform .25s ease, border-color .25s ease, background .25s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(101,184,255,.48);
+  background: rgba(22,42,68,.62);
+}
+
+.main-header {
+  background: rgba(8,15,29,.74);
+  backdrop-filter: blur(27px) saturate(155%);
+  -webkit-backdrop-filter: blur(27px) saturate(155%);
+  border-bottom: 1px solid rgba(101,184,255,.17);
+}
+
+.main-button {
+  color: var(--cream);
+  background: rgba(101,184,255,.12);
+  border: 1px solid rgba(101,184,255,.34);
+  transition: .25s ease;
+}
+
+.main-button:hover {
+  background: var(--accent);
+  color: #071321;
+  box-shadow: 0 6px 24px rgba(101,184,255,.20);
+}
+
+.subject-button {
+  color: #071321;
+  background: linear-gradient(135deg, #65B8FF, #42D6C5);
+  border: 1px solid rgba(220,240,255,.18);
+  transition: .25s ease;
+}
+
+.subject-button:hover {
+  background: linear-gradient(135deg, #83D5FF, #63E5D5);
+  transform: translateY(-2px);
+  box-shadow: 0 7px 22px rgba(66,214,197,.16);
+}
+
+.text-academic-700 { color: var(--cream) !important; }
+.text-academic-600 { color: var(--muted) !important; }
+.text-academic-500 { color: #8299B5 !important; }
+
+.bg-white\/70 { background: rgba(220,240,255,.055) !important; }
+.bg-academic-50 { background: rgba(101,184,255,.12) !important; }
+.bg-academic-100 { background: rgba(101,184,255,.22) !important; }
+
+.border-academic-100,
+.border-white\/80,
+.border-white\/60 {
+  border-color: rgba(101,184,255,.20) !important;
+}
+
+/* Welcome */
+
+.welcome-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(24,49,78,.59),
+    rgba(13,25,43,.48)
+  );
+  border: 1px solid rgba(101,184,255,.27);
+  box-shadow:
+    0 12px 34px rgba(0,0,0,.22),
+    inset 0 1px 0 rgba(220,240,255,.08);
+  backdrop-filter: blur(28px) saturate(155%);
+  -webkit-backdrop-filter: blur(28px) saturate(155%);
+}
+
+.welcome-icon {
+  color: var(--accent-bright);
+  background: rgba(101,184,255,.13);
+  border: 1px solid rgba(101,184,255,.28);
+}
+
+.welcome-copy {
+  color: var(--cream);
+  font-size: .98rem;
+  line-height: 2.15;
+  text-align: justify;
+  text-wrap: pretty;
+}
+
+/* Department navigation */
+
+.department-nav-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 17px;
+  min-height: 104px;
+  border-radius: 18px;
+  text-align: right;
+  background: rgba(17,29,48,.43);
+  border: 1px solid rgba(101,184,255,.22);
+  backdrop-filter: blur(24px) saturate(155%);
+  -webkit-backdrop-filter: blur(24px) saturate(155%);
+  transition: .25s ease;
+}
+
+.department-nav-card:hover {
+  background: rgba(22,42,68,.62);
+  border-color: rgba(101,184,255,.50);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(0,0,0,.20);
+}
+
+.department-nav-card .nav-icon {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  color: var(--accent-bright);
+  background: rgba(101,184,255,.13);
+  border: 1px solid rgba(101,184,255,.15);
+}
+
+.department-page {
+  scroll-margin-top: 105px;
+  padding: 22px;
+  border-radius: 24px;
+  background: rgba(17,29,48,.49);
+  border: 1px solid rgba(101,184,255,.23);
+  box-shadow: 0 12px 35px rgba(0,0,0,.22);
+  backdrop-filter: blur(27px) saturate(155%);
+  -webkit-backdrop-filter: blur(27px) saturate(155%);
+}
+
+.department-page:target {
+  border-color: rgba(101,184,255,.55);
+  box-shadow:
+    0 0 0 1px rgba(101,184,255,.10),
+    0 16px 42px rgba(0,0,0,.3);
+}
+
+.department-number {
+  color: var(--accent-bright);
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+
+.department-title {
+  color: var(--cream);
+  font-size: clamp(1.65rem, 4vw, 2.45rem);
+  line-height: 1.45;
+  font-weight: 800;
+}
+
+.department-description {
+  max-width: 760px;
+  color: var(--muted);
+  line-height: 2;
+}
+
+.department-material {
+  background: rgba(8,15,29,.38);
+  border: 1px solid rgba(101,184,255,.22);
+  border-radius: 18px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.featured-panel {
+  background: rgba(17,29,48,.47);
+  border: 1px solid rgba(101,184,255,.28);
+  box-shadow: inset 0 1px 0 rgba(220,240,255,.07);
+  backdrop-filter: blur(28px) saturate(155%);
+  -webkit-backdrop-filter: blur(28px) saturate(155%);
+}
+
+.stat-card {
+  background: rgba(17,29,48,.46);
+  border: 1px solid rgba(101,184,255,.14);
+}
+
+.section-label { color: var(--accent-bright); }
+
+/* Footer */
+
+.site-footer {
+  position: relative;
+  z-index: 2;
+  background: rgba(8,15,29,.78);
+  border-top: 1px solid rgba(101,184,255,.18);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+.footer-line {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(101,184,255,.55),
+    rgba(66,214,197,.40),
+    transparent
+  );
+}
+
+.footer-mark {
+  color: var(--accent-bright);
+  background: rgba(101,184,255,.12);
+  border: 1px solid rgba(101,184,255,.25);
+}
+
+.green-badge {
+  color: #75E1CB;
+  background: rgba(23,63,72,.52);
+  border: 1px solid rgba(66,214,197,.20);
+}
+
+/* ================= TOP NOTIFICATION ================= */
+
+#toast {
+  position: fixed;
+  top: 105px;
+  bottom: auto;
+  left: 50%;
+  transform: translate(-50%, -15px);
+  width: max-content;
+  max-width: calc(100% - 32px);
+  z-index: 100;
+  background: rgba(101,184,255,.94);
+  color: #071321;
+  border: 1px solid rgba(220,240,255,.35);
+  box-shadow: 0 12px 35px rgba(0,0,0,.35);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .3s ease, transform .3s ease, visibility .3s;
+}
+
+#toast.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar { width: 7px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb {
+  background: #254C70;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* Mobile */
+
+@media (max-width: 640px) {
+  .aurora {
+    width: 360px;
+    height: 360px;
+    filter: blur(100px);
+  }
+
+  .welcome-copy {
+    font-size: .9rem;
+    line-height: 2.05;
+    text-align: right;
+  }
+
+  .glass-card:hover,
+  .department-nav-card:hover {
+    transform: none;
+  }
+
+  #toast {
+    top: 90px;
+    font-size: 13px;
+    padding: 11px 17px;
+  }
+
+  .department-page {
+    padding: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
 </head>
-<body>
-    <h1>
-        BE CAREFUL WHAT YOU WISH FOR
-    </h1>
 
-    <p style="color: crimson;">
-       ONCE YOU ENTER,THERE IS NO TURNING BACK
-    </p>
+<body class="min-h-screen flex flex-col">
 
-    <div style="display: flex; align-items: center; gap: 30px;">
+<!-- Background -->
+<div id="aurora-background" aria-hidden="true">
+  <div class="aurora aurora-one"></div>
+  <div class="aurora aurora-two"></div>
+  <div class="aurora aurora-three"></div>
+  <canvas id="particleCanvas"></canvas>
+  <div id="academicParticles"></div>
+</div>
 
-    <a href="https://youtu.be/XfELJU1mRMg?si=sDzWFtzKZ54LmXq2"> <img src="NNN.webp" alt="unable to find the photo" width="180"></a>
+<!-- Header -->
+<header class="main-header sticky top-0 z-30">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
 
-    <p style="color: crimson; font-size: 20px;">
-        click here if you dare
-    </p>
+    <div class="flex items-center gap-3 w-full sm:w-auto">
+      <div class="glass p-3 rounded-2xl">
+        <svg class="w-7 h-7 text-academic-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+        </svg>
+      </div>
+
+      <div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-academic-700">UNI Platform</h1>
+        <p class="text-xs sm:text-sm text-academic-500">منصتك الجامعية لتنظيم ومشاركة المحاضرات</p>
+      </div>
     </div>
+
+    <a id="mainCloudLink" href="http://t.me/leon_1059" target="_blank" rel="noopener noreferrer"
+       class="w-full sm:w-auto main-button font-bold py-2.5 px-5 rounded-xl flex items-center justify-center gap-2 active:scale-95">
+
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M21.8 3.2L2.9 10.5c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.5c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8L23 4.5c.3-1.2-.4-1.7-1.2-1.3zM9.2 13.2l9.4-5.9c.5-.3 1-.1.6.2l-7.8 7.1-.3 3.1-1.9-4.5z"/>
+      </svg>
+
+      <span>ارفع محاضرة عبر تيليجرام</span>
+    </a>
+  </div>
+</header>
+
+<!-- Main -->
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full space-y-7">
+
+  <section class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+    <div>
+      <span class="green-badge inline-flex items-center rounded-full px-3 py-1 text-xs font-bold mb-3">University Hub</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-academic-700">منصتك الجامعية</h2>
+      <p class="text-sm sm:text-base text-academic-600 mt-1">كل محاضراتك وموادك الدراسية في مكان واحد</p>
+    </div>
+    <div class="text-xs text-academic-500">مساحة أكاديمية منظمة وبسيطة</div>
+  </section>
+
+  <!-- Welcome -->
+  <section class="welcome-panel rounded-3xl p-5 sm:p-7">
+    <div class="flex items-center gap-3 mb-4">
+      <span class="welcome-icon rounded-xl w-11 h-11 flex items-center justify-center shrink-0">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M21.8 3.2L2.9 10.5c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.5c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8L23 4.5c.3-1.2-.4-1.7-1.2-1.3zM9.2 13.2l9.4-5.9c.5-.3 1-.1.6.2l-7.8 7.1-.3 3.1-1.9-4.5z"/>
+        </svg>
+      </span>
+
+      <div>
+        <p class="section-label text-sm font-bold">رسالة المنصة</p>
+        
+        <h1 class="text-xl font-extrabold text-academic-700">تم تطوير الموقع بواسطة Seasoned Sector DEV </h1>
+
+      </div>
+    </div>
+
+    <p class="welcome-copy">
+      
+     مرحباً بكم في منصة UNI الجامعية التي تجمعنا تحت سقفٍ واحد.
+      صُمِّم هذا الموقع بمبادرةٍ طلابيةٍ خالصة ليكون جسراً معرفياً يخدم زملاءنا في الجامعة.
+      هدفنا الأساسي هو جمع ونشر المواد الدراسية والملخصات في مكانٍ واحدٍ منظم وسهل التصفح.
+     
+    </p>
+
+  </section>
+
+  <!-- Departments -->
+  <section class="featured-panel rounded-3xl p-4 sm:p-6">
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-5">
+      <div>
+        <p class="section-label text-sm font-bold">الأقسام الدراسية</p>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-academic-700 mt-1">اختر القسم الدراسي</h2>
+        <p class="text-sm text-academic-600 mt-1">انتقل مباشرة إلى صفحة القسم ومحاضراته</p>
+      </div>
+
+      <span class="green-badge rounded-full px-3 py-1 text-xs font-semibold self-start sm:self-auto">3 أقسام متاحة</span>
+    </div>
+
+    <div id="departmentNav" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+  </section>
+
+  <section id="departmentPages" class="space-y-6"></section>
+
+</main>
+
+<!-- Footer -->
+<footer class="site-footer mt-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="footer-line mb-6"></div>
+
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-right">
+      <div class="flex items-center gap-3">
+        <div class="footer-mark rounded-xl w-10 h-10 flex items-center justify-center">
+          <span class="font-extrabold text-lg">U</span>
+        </div>
+
+        <div>
+          <p class="font-extrabold text-academic-700">UNI Platform</p>
+          <p class="text-xs text-academic-500">مساحتك الأكاديمية</p>
+        </div>
+      </div>
+
+      <p class="text-xs sm:text-sm text-academic-600"> 
+
+      تراخيص الحقوق والملكية تعود لكلٍ من قصي العبود عبد الباسط الفرا و علي الغزالي
+     
+    </p>
+    <p>
+      
+      للاستفسار تواصل عبر رابط تيليجرام أعلاه
+
+    </p>
+    
+    </div>
+  </div>
+</footer>
+
+<!-- Notification -->
+<div id="toast" role="status" aria-live="polite"
+     class="text-sm font-bold px-5 py-3 rounded-xl">
+  لم يتم رفع الملفات بعد
+</div>
+
+<script>
+const MAIN_CLOUD_FOLDER_URL = 'http://t.me/leon_1059';
+
+const SUBJECTS = [
+  {
+    id: 'sub-1',
+    name: 'قسم اللغة الانكليزية',
+    category: 'كلية الآداب',
+    provider: 'Google Drive',
+    description: 'ملفات المحاضرات، النصوص الأدبية، والملخصات بصيغة PDF.',
+    url: 'https://drive.google.com/drive/folders/1sZO_ZD-ibLommUslhaHpGbbTkef2BM6o',
+    updatedAt: 'محدّث باستمرار'
+  },
+  {
+    id: 'sub-2',
+    name: 'قسم علم الاجتماع',
+    category: 'كلية التربية',
+    provider: 'Google Drive',
+    description: 'ملفات المحاضرات والملخصات والمواد الدراسية.',
+    url: 'يستبدل هذا النص برابط درايف',
+    updatedAt: 'محدّث باستمرار'
+  },
+  {
+    id: 'sub-3',
+    name: 'قسم التجارة والاقتصاد',
+    category: 'كلية الاقتصاد',
+    provider: 'Google Drive',
+    description: 'ملفات المحاضرات والملخصات والمواد الدراسية.',
+    url: 'يستبدل هذا النص برابط درايف',
+    updatedAt: 'محدّث باستمرار'
+  }
+];
+
+function escapeHtml(value) {
+  if (value === null || value === undefined) return '';
+
+  return String(value).replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[char]);
+}
+
+/* Render departments */
+
+function renderDepartments() {
+  const nav = document.getElementById('departmentNav');
+  const pages = document.getElementById('departmentPages');
+
+  const icons = [
+    '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 5h10M9 3v2m3 0c-.7 4.2-3.2 7.1-7 9m1-6c1.1 2.8 3.5 5.1 6.5 6.5M14 20l3.5-9 3.5 9m-5.8-3h4.6"/></svg>',
+
+    '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2m6-10a4 4 0 100-8 4 4 0 000 8zm10 10v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>',
+
+    '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 3v18h18M7 14l4-4 4 4 6-7"/></svg>'
+  ];
+
+  nav.innerHTML = SUBJECTS.map((subject, index) => `
+    <a class="department-nav-card" href="#${escapeHtml(subject.id)}">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="nav-icon">${icons[index % icons.length]}</span>
+
+        <span class="min-w-0">
+          <span class="block text-base font-extrabold text-academic-700">
+            ${escapeHtml(subject.name)}
+          </span>
+
+          <span class="block text-xs text-academic-600 mt-1">
+            ${escapeHtml(subject.category)}
+          </span>
+        </span>
+      </div>
+
+      <span class="subject-button rounded-lg px-4 py-2 text-sm font-extrabold shrink-0">
+        عرض
+      </span>
+    </a>
+  `).join('');
+
+  pages.innerHTML = SUBJECTS.map((subject, index) => `
+    <article id="${escapeHtml(subject.id)}" class="department-page">
+
+      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-5">
+        <div>
+          <p class="department-number mb-2">DEPARTMENT 0${index + 1}</p>
+
+          <h2 class="department-title">
+            ${escapeHtml(subject.name)}
+          </h2>
+
+          <p class="text-sm text-academic-600 mt-2">
+            ${escapeHtml(subject.category)}
+          </p>
+        </div>
+
+        <span class="green-badge rounded-full px-3 py-1.5 text-xs font-bold self-start">
+          صفحة القسم
+        </span>
+      </div>
+
+      <p class="department-description mb-6">
+        ${escapeHtml(subject.description || `تجد هنا المواد الدراسية والمحاضرات والملفات الخاصة بـ ${subject.name}.`)}
+        يمكنك فتح مجلد القسم للوصول إلى المحتوى المتاح ومتابعة الملفات الدراسية.
+      </p>
+
+      <div class="department-material p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+
+        <div>
+          <p class="text-xs font-bold section-label mb-1">
+            المواد والمحاضرات
+          </p>
+
+          <h3 class="text-lg font-extrabold text-academic-700">
+            ملفات ${escapeHtml(subject.name)}
+          </h3>
+
+          <p class="text-xs text-academic-600 mt-1">
+            ${escapeHtml(subject.updatedAt || 'المحتوى الدراسي')}
+          </p>
+        </div>
+
+        ${/^https?:\/\//i.test(subject.url) ? `
+          <a href="${escapeHtml(subject.url)}"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="subject-button rounded-xl px-6 py-3 font-extrabold text-center whitespace-nowrap">
+            عرض المحاضرات
+          </a>
+        ` : `
+          <button type="button"
+             onclick="showToast('لم يتم رفع الملفات بعد')"
+             class="subject-button rounded-xl px-6 py-3 font-extrabold text-center whitespace-nowrap">
+            عرض المحاضرات
+          </button>
+        `}
+
+      </div>
+    </article>
+  `).join('');
+}
+
+function renderSubjects() {
+  renderDepartments();
+}
+
+/* Top notification */
+
+function showToast(message) {
+  const toast = document.getElementById('toast');
+
+  toast.textContent = message;
+  toast.classList.add('show');
+
+  clearTimeout(showToast.timer);
+
+  showToast.timer = setTimeout(() => {
+    toast.classList.remove('show');
+  }, 2600);
+}
+
+/* Copy link */
+
+async function copyLink(url) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(url);
+    } else {
+      const field = document.createElement('textarea');
+
+      field.value = url;
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+
+      document.body.appendChild(field);
+      field.select();
+
+      const copied = document.execCommand('copy');
+      field.remove();
+
+      if (!copied) throw new Error('Copy failed');
+    }
+
+    showToast('تم نسخ الرابط بنجاح');
+
+  } catch (error) {
+    showToast('تعذر نسخ الرابط، يرجى نسخه يدوياً');
+  }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('mainCloudLink').href = MAIN_CLOUD_FOLDER_URL;
+  renderSubjects();
+});
+
+/* =================================================
+   INTERACTIVE ACADEMIC BACKGROUND
+   Unified movement for particles and emojis
+   Mouse + Touch + Scroll Parallax
+================================================= */
+
+(() => {
+  const canvas = document.getElementById('particleCanvas');
+  const container = document.getElementById('academicParticles');
+
+  if (!canvas || !container) return;
+
+  const ctx = canvas.getContext('2d');
+
+  const reduceMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
+
+  const icons = [
+    '🎓', '📚', '📖', '✏️', '📝', '🔬',
+    '📐', '🌍', '📓', '🖊️', '📜', '🧮',
+    '📕', '📗', '📘', '📒', '⚗️', '🖋️'
+  ];
+
+  const pointer = {
+    x: -1000,
+    y: -1000,
+    targetX: -1000,
+    targetY: -1000,
+    active: false
+  };
+
+  let particles = [];
+  let iconNodes = [];
+
+  let width = 0;
+  let height = 0;
+
+  let scrollY = window.scrollY || 0;
+  let previousScroll = scrollY;
+  let scrollVelocity = 0;
+
+  let lastFrame = 0;
+
+  const rand = (min, max) =>
+    Math.random() * (max - min) + min;
+
+  /* Resize */
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    width = window.innerWidth;
+    height = window.innerHeight;
+
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+
+    canvas.style.width = width + 'px';
+    canvas.style.height = height + 'px';
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const amount = Math.max(
+      100,
+      Math.min(225, Math.round(width * height / 10500))
+    );
+
+    particles = Array.from({ length: amount }, () => ({
+      baseX: rand(0, width),
+      baseY: rand(0, height),
+      phase: rand(0, Math.PI * 2),
+      speed: rand(.5, 1.4),
+      offsetX: rand(-8, 8),
+      offsetY: rand(-8, 8),
+      x: 0,
+      y: 0,
+      r: rand(1, 2.4)
+    }));
+
+    const iconCount = width < 640 ? 45 : 81;
+
+    container.innerHTML = '';
+    iconNodes = [];
+
+    for (let i = 0; i < iconCount; i++) {
+      const node = document.createElement('span');
+
+      node.className = 'academic-particle';
+      node.textContent = icons[i % icons.length];
+      node.setAttribute('aria-hidden', 'true');
+
+      const x = rand(2, 97);
+      const y = rand(2, 98);
+
+      node.style.left = x + '%';
+      node.style.top = y + '%';
+      node.style.fontSize = rand(20, 35) + 'px';
+      node.style.opacity = rand(.10, .22);
+
+      container.appendChild(node);
+
+      iconNodes.push({
+        node,
+        baseX: x / 100 * width,
+        baseY: y / 100 * height,
+        phase: rand(0, Math.PI * 2),
+        speed: rand(.5, 1.4),
+        offsetX: 0,
+        offsetY: 0
+      });
+    }
+  }
+
+  /* Pointer interaction */
+
+  function updatePointer(x, y) {
+    pointer.targetX = x;
+    pointer.targetY = y;
+    pointer.active = true;
+  }
+
+  window.addEventListener('pointermove', event => {
+    updatePointer(event.clientX, event.clientY);
+  }, { passive: true });
+
+  window.addEventListener('pointerdown', event => {
+    updatePointer(event.clientX, event.clientY);
+  }, { passive: true });
+
+  window.addEventListener('pointerup', () => {
+    pointer.active = false;
+  }, { passive: true });
+
+  window.addEventListener('pointercancel', () => {
+    pointer.active = false;
+  }, { passive: true });
+
+  window.addEventListener('blur', () => {
+    pointer.active = false;
+  });
+
+  /* Scroll interaction */
+
+  window.addEventListener('scroll', () => {
+    const currentScroll = window.scrollY || 0;
+
+    scrollVelocity = currentScroll - previousScroll;
+    previousScroll = currentScroll;
+    scrollY = currentScroll;
+
+  }, { passive: true });
+
+  /*
+    Shared movement function:
+    - Floating movement
+    - Pointer repulsion
+    - Scroll parallax
+    - Smooth interpolation
+  */
+
+  function calculateMovement(item, time, pointerRadius = 190) {
+    let dx =
+      Math.sin(time * item.speed + item.phase) * 11;
+
+    let dy =
+      Math.cos(time * item.speed + item.phase) * 13;
+
+    dy -= (scrollY * .035) % 120;
+
+    if (pointer.active) {
+      const px = item.baseX - pointer.x;
+      const py = item.baseY - pointer.y;
+
+      const distance = Math.hypot(px, py);
+
+      if (distance < pointerRadius && distance > 0) {
+        const force =
+          (pointerRadius - distance) / pointerRadius * 32;
+
+        dx += px / distance * force;
+        dy += py / distance * force;
+      }
+    }
+
+    return { dx, dy };
+  }
+
+  /* Animation */
+
+  function draw(timestamp = 0) {
+    if (document.hidden) {
+      requestAnimationFrame(draw);
+      return;
+    }
+
+    const frameInterval = width < 640 ? 1000 / 40 : 1000 / 60;
+
+    if (timestamp - lastFrame < frameInterval) {
+      requestAnimationFrame(draw);
+      return;
+    }
+
+    lastFrame = timestamp;
+
+    ctx.clearRect(0, 0, width, height);
+
+    const time = timestamp * .0005;
+    const reach = width < 640 ? 95 : 140;
+
+    pointer.x += (pointer.targetX - pointer.x) * .14;
+    pointer.y += (pointer.targetY - pointer.y) * .14;
+
+    /* Particles */
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+
+      if (!reduceMotion) {
+        const movement = calculateMovement(p, time, 190);
+
+        p.offsetX += (movement.dx - p.offsetX) * .12;
+        p.offsetY += (movement.dy - p.offsetY) * .12;
+      }
+
+      p.x = p.baseX + p.offsetX;
+      p.y = p.baseY + p.offsetY;
+
+      if (p.x < -10) p.x += width + 20;
+      if (p.x > width + 10) p.x -= width + 20;
+
+      if (p.y < -10) p.y += height + 20;
+      if (p.y > height + 10) p.y -= height + 20;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+
+      ctx.fillStyle = 'rgba(101,184,255,.72)';
+      ctx.fill();
+
+      for (let j = i + 1; j < particles.length; j++) {
+        const q = particles[j];
+
+        const dx = p.x - q.x;
+        const dy = p.y - q.y;
+
+        const distance = Math.hypot(dx, dy);
+
+        if (distance < reach) {
+          ctx.beginPath();
+
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(q.x, q.y);
+
+          ctx.strokeStyle =
+            `rgba(101,184,255,${(1 - distance / reach) * .20})`;
+
+          ctx.lineWidth = .7;
+          ctx.stroke();
+        }
+      }
+    }
+
+    /* Floating academic icons */
+
+    if (!reduceMotion) {
+      for (const item of iconNodes) {
+        const movement = calculateMovement(item, time, 190);
+
+        item.offsetX += (movement.dx - item.offsetX) * .12;
+        item.offsetY += (movement.dy - item.offsetY) * .12;
+
+        item.node.style.transform =
+          `translate3d(${item.offsetX.toFixed(1)}px, ${item.offsetY.toFixed(1)}px, 0) rotate(${Math.sin(time + item.phase) * 10}deg)`;
+      }
+    }
+
+    scrollVelocity *= .88;
+
+    if (Math.abs(scrollVelocity) < .05) {
+      scrollVelocity = 0;
+    }
+
+    requestAnimationFrame(draw);
+  }
+
+  /* Visibility optimization */
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+      lastFrame = 0;
+    }
+  });
+
+  window.addEventListener('resize', resize, { passive: true });
+
+  resize();
+  requestAnimationFrame(draw);
+
+})();
+</script>
+
 </body>
+</html>
